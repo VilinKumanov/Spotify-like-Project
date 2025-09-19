@@ -1,0 +1,26 @@
+public class UserRepository {
+    // User repository logic here
+
+    def registerUser(username: String, password: String) {
+        // Registration logic here
+               
+        if FileReader.readFromFile("user.txt").exists(line => line.startsWith(s"$username,")) {
+            println("Registration failed")
+            println("Username already exists")
+        } else {
+            FileWriter.writeToFile("user.txt", s"$username,$password\n", append = true)
+            println("Registration successful")
+        }
+    }
+
+    def loginUser(username: String, password: String) {
+        // Login logic here
+        if (FileReader.readFromFile("users.txt").exists(line => line == s"$username,$password")) {
+            println("Login successful")
+        } else {
+            println("Login failed")
+            println("Invalid username or password")
+        }
+        true
+    }
+}
